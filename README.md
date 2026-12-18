@@ -4,6 +4,36 @@
 
 [**HIQL placement study**](retrieval_study/hiql_1m/) · [**CoGHP experiments**](retrieval_study/coghp_refinement/) · [**Pilot findings**](results/pilots.md) · [**Source attribution**](NOTICE.md)
 
+## Set up Python without downloading OGBench
+
+Use Python 3.12 on macOS or Linux. From the repository root, choose **one** of the following. Both options install Python dependencies, use the bundled simulator code and check model imports. They leave datasets, simulator meshes and upstream HIQL sources untouched.
+
+### No local datasets yet
+
+You can inspect the models and reproduce the published tables immediately.
+
+```bash
+bash setup.sh --no-data
+source .venv-no-data/bin/activate
+python verify_results.py
+```
+
+### Existing datasets
+
+Replace the example directory with the one containing your OGBench training archives.
+
+```bash
+bash setup.sh --data-dir "$HOME/.ogbench/data"
+source .venv/bin/activate
+export OGBENCH_DATASET_DIR="$VIRTUAL_ENV/ogbench-data"
+```
+
+Setup creates links to your local archives in the environment. Pass `"$OGBENCH_DATASET_DIR"` as the data directory in the experiment commands. Rerun setup to link additional files. Keep the original archives outside the virtual environment.
+
+### Training prerequisites
+
+The default is CPU. Add `--cuda` to either setup command on a Linux machine with an NVIDIA driver for CUDA 12 training. The [HIQL runner](retrieval_study/hiql_1m/) also needs its pinned upstream source. From that directory, `python fetch_upstream.py` without a dataset flag fetches only the source and verifies the bundled simulator files. Dataset downloads and training are separate steps.
+
 ## What the experiments show
 
 The clearest positive high-actor result came on **AntMaze Large Navigate**, where HRM reached 237 of 250 goals at 300k updates. On the primary test, **AntMaze Giant Navigate**, it reached 75 of 250. That was eight more successes than the joint feedforward planner and 94 fewer than standard CoGHP. The result did not meet the prespecified advancement criterion. Each comparison uses one trained seed. The 250 resets measure variation across evaluation starts.

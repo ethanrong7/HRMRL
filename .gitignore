@@ -1,4 +1,5 @@
 .venv/
+.venv-no-data/
 __pycache__/
 *.py[cod]
 .env
