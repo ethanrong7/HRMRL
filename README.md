@@ -1,0 +1,58 @@
+# HRMRL
+
+**Where does recurrent computation help a hierarchical policy?** This repository studies Hierarchical Reasoning Models (HRM) in offline goal-conditioned reinforcement learning. The high actor proposes waypoints. The low actor turns a waypoint and the current state into a motor action. We test the two placements separately in HIQL and CoGHP on OGBench.
+
+[**HIQL placement study**](retrieval_study/hiql_1m/) · [**CoGHP experiments**](retrieval_study/coghp_refinement/) · [**Pilot findings**](results/pilots.md) · [**Source attribution**](NOTICE.md)
+
+## What the experiments show
+
+The clearest positive high-actor result came on **AntMaze Large Navigate**, where HRM reached 237 of 250 goals at 300k updates. On the primary test, **AntMaze Giant Navigate**, it reached 75 of 250. That was eight more successes than the joint feedforward planner and 94 fewer than standard CoGHP. The result did not meet the prespecified advancement criterion. Each comparison uses one trained seed. The 250 resets measure variation across evaluation starts.
+
+### High actor on CoGHP at 300k
+
+All entries are success percentages from five goals and 50 matched resets per goal. The three policies train end to end. Standard CoGHP generates a reverse chain. Joint feedforward and HRM predict three waypoints together. Their comparison isolates the change in planner core, with additional computation in HRM. H4/L2 describes the internal cycle schedule and M3 is the number of waypoint slots.
+
+| OGBench dataset | CoGHP | Joint feedforward | HRM high | HRM − joint, pp |
+| --- | ---: | ---: | ---: | ---: |
+| AntMaze Giant Navigate | 67.6 | 26.8 | 30.0 | +3.2 |
+| AntMaze Large Navigate | 77.6 | 75.2 | **94.8** | +19.6 |
+| AntMaze Medium Navigate | 94.4 | 98.0 | 95.6 | −2.4 |
+| HumanoidMaze Medium Navigate | 78.8 | 68.8 | 50.0 | −18.8 |
+| HumanoidMaze Large Navigate | 41.2 | 26.0 | 38.4 | +12.4 |
+| HumanoidMaze Giant Navigate | 14.4 | 17.6 | 2.8 | −14.8 |
+| Scene Play | 4.4 | 74.4 | 57.2 | −17.2 |
+| **Mean across seven datasets** | **54.1** | **55.3** | **52.7** | **−2.6** |
+
+[Planner counts at 100k and 300k](results/planner.csv) · [Individual episodes](results/episodes.csv) · [Replication and mechanism tests](results/pilots.md)
+
+## Results index
+
+| Study | Comparison | What the evidence supports |
+| --- | --- | --- |
+| [13 datasets at 100k](results/refinement.csv) | CoGHP versus a three-pass high-actor Mixer | Mean difference of +0.98 percentage points. This separate test of repeated computation used a single recurrent state. |
+| [Independent Medium Stitch fits](results/pilots.md) | HRM high versus CoGHP at 100k | The first pair scored 30/40 versus 17/40. An independent pair scored 33/60 versus 35/60. The initial gain did not replicate across training seeds. |
+| [Earlier high-actor grid](results/high_actor.csv) | 26 AntMaze Giant Navigate configurations at ten checkpoints, seed 0 | The v0 H1/L1/M1 planner led at 1M with 71.2%. H2/L1/M1 led over the last three checkpoints with 63.6%. The grid does not identify a universal optimum. |
+| [Earlier low-actor archive](results/low_actor.csv) | 54 CoGHP runs, nine navigation datasets, three seeds and two methods | Across datasets and seeds, the mean HRM difference was +0.73 points for the 800k, 900k and 1M mean, and −0.30 points at 1M. Several architecture choices varied together. |
+| [HIQL placement study](results/hiql.md) | Vanilla, HRM high and HRM low on four maps, seed 3 | The [training snapshot](results/hiql_training.csv) ends at 450k updates on AntMaze Large low. Formal success scores were pending at capture. The older HIQL scores use a separate protocol. |
+
+The two historical archives have different units. The high-actor scores are percentages, and the low-actor scores are fractions in [0, 1]. H and L are internal cycle counts. M counts waypoint slots. The HIQL study uses H2/L1 with truncated gradients and a 512-dimensional recurrent state.
+
+## Check the evidence
+
+Run the following from the repository root with Python 3.12. The audit uses only the standard library.
+
+```bash
+python3.12 verify_results.py
+```
+
+The audit recomputes the CoGHP success counts and paired differences from 17,200 episode rows, checks reset and actor seed matching, and verifies the historical archive means. Each row identifies an arm, task, checkpoint and episode. The 100-start Medium Stitch Mixer pilot overlaps the 13-dataset sweep. The row count includes multiple arms and repeated starts. It does not count independent training runs.
+
+The `trace_sha256` column identifies the numerical trajectory used in the original evaluation. Those hashes were checked against the trajectory arrays before export. The portable audit checks digest format and the scores in the CSVs. The arrays themselves remain outside this release.
+
+## Reproduce the experiments
+
+1. See [models and environments](HRP/README.md) for CoGHP, joint planning and the HRM architecture. Locomotion environments include their model descriptions. For the manipulation experiments, fetch the meshes as described there.
+2. Follow the [CoGHP guide](retrieval_study/coghp_refinement/README.md) to download verified OGBench data and run the 100k and 300k sweeps.
+3. Follow the [HIQL guide](retrieval_study/hiql_1m/README.md) to fetch pinned upstream dependencies, run the CPU checkpoint test and train any of the 12 one-million-update configurations.
+
+This research snapshot was prepared on 18 December 2026. It includes portable source code, configuration files, scientific summaries and structured evaluation results. It excludes training datasets, model weights, machine configuration, operational logs and the original source histories. See [source attribution](NOTICE.md) for upstream revisions.

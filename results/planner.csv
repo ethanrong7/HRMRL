@@ -1,0 +1,15 @@
+dataset,updates,starts,CoGHP,joint feedforward,HRM,HRM vs CoGHP pp,HRM vs joint feedforward pp
+antmaze-giant-navigate-v0,100000,250,38,14,24,-5.6,4.0
+antmaze-giant-navigate-v0,300000,250,169,67,75,-37.6,3.2
+antmaze-large-navigate-v0,100000,250,200,161,166,-13.6,2.0
+antmaze-large-navigate-v0,300000,250,194,188,237,17.2,19.6
+antmaze-medium-navigate-v0,100000,250,221,237,241,8.0,1.6
+antmaze-medium-navigate-v0,300000,250,236,245,239,1.2,-2.4
+humanoidmaze-medium-navigate-v0,100000,250,134,144,104,-12.0,-16.0
+humanoidmaze-medium-navigate-v0,300000,250,197,172,125,-28.8,-18.8
+humanoidmaze-large-navigate-v0,100000,250,17,18,69,20.8,20.4
+humanoidmaze-large-navigate-v0,300000,250,103,65,96,-2.8,12.4
+humanoidmaze-giant-navigate-v0,100000,250,1,6,3,0.8,-1.2
+humanoidmaze-giant-navigate-v0,300000,250,36,44,7,-11.6,-14.8
+scene-play-v0,100000,250,0,105,131,52.4,10.4
+scene-play-v0,300000,250,11,186,143,52.8,-17.2

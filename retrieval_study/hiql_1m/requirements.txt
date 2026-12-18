@@ -1,0 +1,17 @@
+chex==0.1.90
+distrax==0.1.5
+dm-env==2.0
+dm_control==1.0.34
+flax==0.10.4
+gymnasium==1.1.1
+ImageIO==2.38.2
+jax[cuda12]==0.6.2
+ml_collections==1.1.0
+mujoco==3.3.7
+numpy==2.2.6
+optax==0.2.4
+orbax-checkpoint==0.11.5
+pillow==13.0.0
+scipy==1.15.3
+tensorflow-probability==0.25.0
+tqdm==4.70.2

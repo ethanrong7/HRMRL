@@ -1,0 +1,14 @@
+dataset,CoGHP successes,Refinement successes,trials,difference pp
+antmaze-medium-navigate-v0,225,240,250,6.0
+antmaze-large-navigate-v0,176,169,250,-2.8000000000000003
+antmaze-giant-navigate-v0,45,28,250,-6.800000000000001
+antmaze-teleport-navigate-v0,121,122,250,0.4
+antmaze-medium-stitch-v0,110,139,250,11.600000000000001
+antmaze-large-stitch-v0,2,3,250,0.4
+antmaze-teleport-stitch-v0,97,93,250,-1.6
+humanoidmaze-medium-navigate-v0,139,125,250,-5.6000000000000005
+humanoidmaze-medium-stitch-v0,123,126,250,1.2
+humanoidmaze-giant-navigate-v0,6,5,250,-0.4
+cube-single-play-v0,89,100,250,4.3999999999999995
+cube-double-play-v0,0,0,250,0.0
+scene-play-v0,85,100,250,6.0
