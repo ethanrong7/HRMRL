@@ -1,5 +1,9 @@
 # Isolating HRM placement in HIQL
 
+[GPU results](../../results/hiql/) · [Seed 4 replication](seed4/) · [Earlier measurements](../../results/hiql.md)
+
+The instructions below describe training seed 3. Seed 4 repeats the high and vanilla conditions. Keep the two output directories separate because run paths are keyed by map and actor. The December 19 update restores the trainer used on the cluster, including its optional GPU monitor. Its source fingerprint differs from the December 18 portable release. Use the matching revision to resume an older fit.
+
 We train the same HIQL value learner, latent subgoal representation and actor objectives across three conditions. Each actor's internal H and L states are separate from the policy hierarchy. Both states are local to one decision. H2/L1 performs L, H, L, H with independent MLPs for each level. We reuse each level's weights across cycles and stop the gradient before the last L, H pair. The recurrent core uses a 512-dimensional state. No attention is involved.
 
 | Index within a map | Condition | Planner | Motor | Upstream recipe |

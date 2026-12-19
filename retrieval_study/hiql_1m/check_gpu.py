@@ -38,7 +38,11 @@ def main():
             ["nvidia-smi", "-i", card, option, "--format=csv,noheader,nounits"], text=True
         ).strip()
     name, driver = idle_device(query, card)
-    print(json.dumps(dict(gpu=name, driver=driver)))
+    record = dict(gpu=name, driver=driver)
+    job = os.environ.get("SLURM_JOB_ID", "")
+    if job.isdecimal():
+        record.update(slurm_job=job, uuid=card)
+    print(json.dumps(record))
 
 
 if __name__ == "__main__":

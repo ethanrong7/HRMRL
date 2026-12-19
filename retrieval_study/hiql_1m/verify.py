@@ -31,11 +31,13 @@ def source_signature(code):
     return result.hexdigest()
 
 
-def verify(stage, group, index=None):
+def verify(stage, group, index=None, training_seed=TRAIN_SEED):
     code = Path(__file__).resolve().parent
     require((code / 'RLC/impls/agents/hiql.py').is_file(), 'Fetch the pinned RLC source first')
-    rows = [(d, a, str(TRAIN_SEED)) for d in DATASETS for a in ARMS]
-    require([tuple(s.split()) for s in (code/'sweep.tsv').read_text().splitlines()] == rows, 'Unexpected schedule')
+    arms = ARMS if training_seed == 3 else ('vanilla', 'high')
+    schedule = 'sweep.tsv' if training_seed == 3 else 'seed4/sweep.tsv'
+    rows = [(d, a, str(training_seed)) for d in DATASETS for a in arms]
+    require([tuple(s.split()) for s in (code/schedule).read_text().splitlines()] == rows, 'Unexpected schedule')
     if index is not None:
         rows = [rows[index]]
     rosters, configs, items, signatures = {}, {}, [], set()
@@ -87,9 +89,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('stage', type=Path)
     parser.add_argument('--group', choices=('prefetch', 'serial'), default='prefetch')
-    parser.add_argument('--index', type=int, choices=range(12), help='Verify one arm instead of all 12.')
+    parser.add_argument('--seed', type=int, choices=(3, 4), default=TRAIN_SEED)
+    parser.add_argument('--index', type=int, choices=range(12), help='Verify one indexed run.')
     args = parser.parse_args()
-    result = verify(args.stage.resolve(), args.group, args.index)
+    if args.seed == 4 and args.index is not None and args.index >= 8:
+        parser.error("Seed 4 only has indices 0–7.")
+    result = verify(args.stage.resolve(), args.group, args.index, args.seed)
     print(json.dumps(result, indent=2))
     print(f'{len(result["tested"])} smoke tests, architecture checks and exact restart checks passed.', file=sys.stderr)
 

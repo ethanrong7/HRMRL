@@ -5,6 +5,8 @@ from math import isclose
 from pathlib import Path
 from statistics import mean
 import re
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parent / "results"
 
@@ -103,3 +105,5 @@ def verify_earlier_results():
 if __name__ == "__main__":
     verify_sweeps()
     verify_earlier_results()
+    subprocess.run([sys.executable, "-B", str(ROOT.parent / "retrieval_study/hiql_1m/compare.py")],
+                   check=True)

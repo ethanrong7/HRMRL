@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Run one matched HIQL experiment from the 12-row sweep roster.
+# Run one matched HIQL experiment from either frozen sweep roster.
 set -euo pipefail
 usage() {
     echo 'Usage: bash run.sh {smoke|serial-smoke|pipeline|train|eval} INDEX DATA_DIR OUTPUT_ROOT'
-    echo 'INDEX is 0–11 in sweep.tsv. Set HIQL_PYTHON to the Python executable.'
+    echo 'HIQL_SEED=3 uses indices 0–11, HIQL_SEED=4 uses 0–7. Set HIQL_PYTHON for Python.'
 }
 if [[ $# -eq 1 && ( "$1" == --help || "$1" == -h ) ]]; then
     usage
@@ -15,7 +15,11 @@ if [[ $# -ne 4 ]]; then
 fi
 mode=$1
 index=$2
-[[ "$index" =~ ^([0-9]|1[01])$ ]] || { usage >&2; exit 2; }
+case "${HIQL_SEED:-3}" in
+    3) schedule=sweep.tsv; [[ "$index" =~ ^([0-9]|1[01])$ ]] || exit 2 ;;
+    4) schedule=seed4/sweep.tsv; [[ "$index" =~ ^[0-7]$ ]] || exit 2 ;;
+    *) usage >&2; exit 2 ;;
+esac
 [[ "$mode" =~ ^(smoke|serial-smoke|pipeline|train|eval)$ ]] || { usage >&2; exit 2; }
 data=$(cd "$3" && pwd)
 mkdir -p "$4"
@@ -30,7 +34,8 @@ cd "$here"
     echo 'Fetch the verified upstream sources before running the study.' >&2
     exit 1
 }
-IFS=$'\t' read -r dataset arm seed < <(sed -n "$((index+1))p" sweep.tsv)
+IFS=$'\t' read -r dataset arm seed < <(sed -n "$((index+1))p" "$schedule")
+[[ "$seed" == "${HIQL_SEED:-3}" ]]
 export PYTHONPATH="$here/RLC:$here/RLC/impls:$repo/HRP:$here"
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
 export JAX_ENABLE_X64=0 JAX_THREEFRY_PARTITIONABLE=false JAX_DEFAULT_MATMUL_PRECISION=highest
@@ -45,7 +50,12 @@ out="$stage/runs/$dataset/$arm"
 args=(--dataset "$dataset" --arm "$arm" --seed "$seed" --data "$data")
 if [[ "$mode" == train ]]; then
     export JAX_PLATFORMS=cuda
-    "$python" -u check_gpu.py
+    if [[ ${SLURM_JOB_ID:-} =~ ^[0-9]+$ ]]; then
+        mkdir -p "$stage/logs"
+        "$python" -u check_gpu.py | tee "$stage/logs/device-$SLURM_JOB_ID.json"
+    else
+        "$python" -u check_gpu.py
+    fi
     "$python" -u train.py "${args[@]}" --out "$out" --prefetch-batches 16 --metric-check-interval 32
     test -s "$out/completion.json"
 else

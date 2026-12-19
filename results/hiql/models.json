@@ -1,0 +1,2067 @@
+{
+  "3/antmaze-giant-navigate-v0/high": {
+    "action_shape": [
+      8
+    ],
+    "arm": "high",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "antmaze-giant-navigate-v0",
+    "dataset_sha256": "387791c414cfba2d77eda64a47f3b6db7950bdf146ae901e4f08c2c2f9e0f3aa",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      29
+    ],
+    "parameter_counts": {
+      "goal_rep": 563722,
+      "high_actor": 1085962,
+      "low_actor": 549896,
+      "target_value": 1098754,
+      "value": 1098754
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9B-C006",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/antmaze-giant-navigate-v0/low": {
+    "action_shape": [
+      8
+    ],
+    "arm": "low",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "antmaze-giant-navigate-v0",
+    "dataset_sha256": "387791c414cfba2d77eda64a47f3b6db7950bdf146ae901e4f08c2c2f9e0f3aa",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      29
+    ],
+    "parameter_counts": {
+      "goal_rep": 563722,
+      "high_actor": 560650,
+      "low_actor": 1075208,
+      "target_value": 1098754,
+      "value": 1098754
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9B-C010",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/antmaze-giant-navigate-v0/vanilla": {
+    "action_shape": [
+      8
+    ],
+    "arm": "vanilla",
+    "buffer_elements": 0,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "antmaze-giant-navigate-v0",
+    "dataset_sha256": "387791c414cfba2d77eda64a47f3b6db7950bdf146ae901e4f08c2c2f9e0f3aa",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      29
+    ],
+    "parameter_counts": {
+      "goal_rep": 563722,
+      "high_actor": 560650,
+      "low_actor": 549896,
+      "target_value": 1098754,
+      "value": 1098754
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9A-C001",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/antmaze-large-navigate-v0/high": {
+    "action_shape": [
+      8
+    ],
+    "arm": "high",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.99,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "antmaze-large-navigate-v0",
+    "dataset_sha256": "2dbe946ac107ca5ac524f82f7a72efa951ceab0be915201d6b32e612d823f2e7",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      29
+    ],
+    "parameter_counts": {
+      "goal_rep": 563722,
+      "high_actor": 1085962,
+      "low_actor": 549896,
+      "target_value": 1098754,
+      "value": 1098754
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9B-C006",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/antmaze-large-navigate-v0/low": {
+    "action_shape": [
+      8
+    ],
+    "arm": "low",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.99,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "antmaze-large-navigate-v0",
+    "dataset_sha256": "2dbe946ac107ca5ac524f82f7a72efa951ceab0be915201d6b32e612d823f2e7",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      29
+    ],
+    "parameter_counts": {
+      "goal_rep": 563722,
+      "high_actor": 560650,
+      "low_actor": 1075208,
+      "target_value": 1098754,
+      "value": 1098754
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9B-C010",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/antmaze-large-navigate-v0/vanilla": {
+    "action_shape": [
+      8
+    ],
+    "arm": "vanilla",
+    "buffer_elements": 0,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.99,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "antmaze-large-navigate-v0",
+    "dataset_sha256": "2dbe946ac107ca5ac524f82f7a72efa951ceab0be915201d6b32e612d823f2e7",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      29
+    ],
+    "parameter_counts": {
+      "goal_rep": 563722,
+      "high_actor": 560650,
+      "low_actor": 549896,
+      "target_value": 1098754,
+      "value": 1098754
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9A-C001",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/humanoidmaze-large-navigate-v0/high": {
+    "action_shape": [
+      21
+    ],
+    "arm": "high",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 100,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "humanoidmaze-large-navigate-v0",
+    "dataset_sha256": "a27771bc533d66b451d2117d5954c6c0ec7e319d34afea2cc9c5066e3d07478b",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      69
+    ],
+    "parameter_counts": {
+      "goal_rep": 604682,
+      "high_actor": 1126922,
+      "low_actor": 577045,
+      "target_value": 1139714,
+      "value": 1139714
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9B-C006",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/humanoidmaze-large-navigate-v0/low": {
+    "action_shape": [
+      21
+    ],
+    "arm": "low",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 100,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "humanoidmaze-large-navigate-v0",
+    "dataset_sha256": "a27771bc533d66b451d2117d5954c6c0ec7e319d34afea2cc9c5066e3d07478b",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      69
+    ],
+    "parameter_counts": {
+      "goal_rep": 604682,
+      "high_actor": 601610,
+      "low_actor": 1102357,
+      "target_value": 1139714,
+      "value": 1139714
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9B-C010",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/humanoidmaze-large-navigate-v0/vanilla": {
+    "action_shape": [
+      21
+    ],
+    "arm": "vanilla",
+    "buffer_elements": 0,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 100,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "humanoidmaze-large-navigate-v0",
+    "dataset_sha256": "a27771bc533d66b451d2117d5954c6c0ec7e319d34afea2cc9c5066e3d07478b",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      69
+    ],
+    "parameter_counts": {
+      "goal_rep": 604682,
+      "high_actor": 601610,
+      "low_actor": 577045,
+      "target_value": 1139714,
+      "value": 1139714
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9A-C001",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/pointmaze-giant-navigate-v0/high": {
+    "action_shape": [
+      2
+    ],
+    "arm": "high",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "pointmaze-giant-navigate-v0",
+    "dataset_sha256": "1f9ccbee4632cf6c8e346c669de65d8b1e93e7cafdc24056a0d5bee5b0e24895",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      2
+    ],
+    "parameter_counts": {
+      "goal_rep": 536074,
+      "high_actor": 1058314,
+      "low_actor": 532994,
+      "target_value": 1071106,
+      "value": 1071106
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9B-C006",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/pointmaze-giant-navigate-v0/low": {
+    "action_shape": [
+      2
+    ],
+    "arm": "low",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "pointmaze-giant-navigate-v0",
+    "dataset_sha256": "1f9ccbee4632cf6c8e346c669de65d8b1e93e7cafdc24056a0d5bee5b0e24895",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      2
+    ],
+    "parameter_counts": {
+      "goal_rep": 536074,
+      "high_actor": 533002,
+      "low_actor": 1058306,
+      "target_value": 1071106,
+      "value": 1071106
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9B-C010",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "3/pointmaze-giant-navigate-v0/vanilla": {
+    "action_shape": [
+      2
+    ],
+    "arm": "vanilla",
+    "buffer_elements": 0,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "pointmaze-giant-navigate-v0",
+    "dataset_sha256": "1f9ccbee4632cf6c8e346c669de65d8b1e93e7cafdc24056a0d5bee5b0e24895",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      2
+    ],
+    "parameter_counts": {
+      "goal_rep": 536074,
+      "high_actor": 533002,
+      "low_actor": 532994,
+      "target_value": 1071106,
+      "value": 1071106
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 3,
+    "smoke": false,
+    "source_config": "M9A-C001",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "4/antmaze-giant-navigate-v0/high": {
+    "action_shape": [
+      8
+    ],
+    "arm": "high",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "antmaze-giant-navigate-v0",
+    "dataset_sha256": "387791c414cfba2d77eda64a47f3b6db7950bdf146ae901e4f08c2c2f9e0f3aa",
+    "device": "NVIDIA GeForce RTX 5090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      29
+    ],
+    "parameter_counts": {
+      "goal_rep": 563722,
+      "high_actor": 1085962,
+      "low_actor": 549896,
+      "target_value": 1098754,
+      "value": 1098754
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 4,
+    "smoke": false,
+    "source_config": "M9B-C006",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "4/antmaze-giant-navigate-v0/vanilla": {
+    "action_shape": [
+      8
+    ],
+    "arm": "vanilla",
+    "buffer_elements": 0,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "antmaze-giant-navigate-v0",
+    "dataset_sha256": "387791c414cfba2d77eda64a47f3b6db7950bdf146ae901e4f08c2c2f9e0f3aa",
+    "device": "NVIDIA GeForce RTX 5090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      29
+    ],
+    "parameter_counts": {
+      "goal_rep": 563722,
+      "high_actor": 560650,
+      "low_actor": 549896,
+      "target_value": 1098754,
+      "value": 1098754
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 4,
+    "smoke": false,
+    "source_config": "M9A-C001",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "4/antmaze-large-navigate-v0/high": {
+    "action_shape": [
+      8
+    ],
+    "arm": "high",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.99,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "antmaze-large-navigate-v0",
+    "dataset_sha256": "2dbe946ac107ca5ac524f82f7a72efa951ceab0be915201d6b32e612d823f2e7",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      29
+    ],
+    "parameter_counts": {
+      "goal_rep": 563722,
+      "high_actor": 1085962,
+      "low_actor": 549896,
+      "target_value": 1098754,
+      "value": 1098754
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 4,
+    "smoke": false,
+    "source_config": "M9B-C006",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "4/antmaze-large-navigate-v0/vanilla": {
+    "action_shape": [
+      8
+    ],
+    "arm": "vanilla",
+    "buffer_elements": 0,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.99,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "antmaze-large-navigate-v0",
+    "dataset_sha256": "2dbe946ac107ca5ac524f82f7a72efa951ceab0be915201d6b32e612d823f2e7",
+    "device": "NVIDIA GeForce RTX 4090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      29
+    ],
+    "parameter_counts": {
+      "goal_rep": 563722,
+      "high_actor": 560650,
+      "low_actor": 549896,
+      "target_value": 1098754,
+      "value": 1098754
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 4,
+    "smoke": false,
+    "source_config": "M9A-C001",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "4/humanoidmaze-large-navigate-v0/high": {
+    "action_shape": [
+      21
+    ],
+    "arm": "high",
+    "buffer_elements": 1024,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 100,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "humanoidmaze-large-navigate-v0",
+    "dataset_sha256": "a27771bc533d66b451d2117d5954c6c0ec7e319d34afea2cc9c5066e3d07478b",
+    "device": "NVIDIA GeForce RTX 5090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      69
+    ],
+    "parameter_counts": {
+      "goal_rep": 604682,
+      "high_actor": 1126922,
+      "low_actor": 577045,
+      "target_value": 1139714,
+      "value": 1139714
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 4,
+    "smoke": false,
+    "source_config": "M9B-C006",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "4/humanoidmaze-large-navigate-v0/vanilla": {
+    "action_shape": [
+      21
+    ],
+    "arm": "vanilla",
+    "buffer_elements": 0,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 100,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "humanoidmaze-large-navigate-v0",
+    "dataset_sha256": "a27771bc533d66b451d2117d5954c6c0ec7e319d34afea2cc9c5066e3d07478b",
+    "device": "NVIDIA GeForce RTX 5090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      69
+    ],
+    "parameter_counts": {
+      "goal_rep": 604682,
+      "high_actor": 601610,
+      "low_actor": 577045,
+      "target_value": 1139714,
+      "value": 1139714
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 4,
+    "smoke": false,
+    "source_config": "M9A-C001",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "4/pointmaze-giant-navigate-v0/high": {
+    "action_shape": [
+      2
+    ],
+    "arm": "high",
+    "buffer_elements": 1024,
+    "completed": false,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "one_step",
+          "enabled": true,
+          "primitive": "mlp",
+          "topology": "two_state",
+          "topology_kwargs": {
+            "h_cycles": 2,
+            "input_injection": "l_receives_x",
+            "l_cycles": 1,
+            "state_dim": 512,
+            "state_init": "normal_buffer",
+            "state_init_std": 1.0
+          }
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "pointmaze-giant-navigate-v0",
+    "dataset_sha256": "1f9ccbee4632cf6c8e346c669de65d8b1e93e7cafdc24056a0d5bee5b0e24895",
+    "device": "NVIDIA GeForce RTX 5090",
+    "evaluated": [],
+    "observation_shape": [
+      2
+    ],
+    "parameter_counts": {
+      "goal_rep": 536074,
+      "high_actor": 1058314,
+      "low_actor": 532994,
+      "target_value": 1071106,
+      "value": 1071106
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 4,
+    "smoke": false,
+    "source_config": "M9B-C006",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  },
+  "4/pointmaze-giant-navigate-v0/vanilla": {
+    "action_shape": [
+      2
+    ],
+    "arm": "vanilla",
+    "buffer_elements": 0,
+    "completed": true,
+    "config": {
+      "actor_geom_sample": false,
+      "actor_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "actor_p_curgoal": 0.0,
+      "actor_p_randomgoal": 0.0,
+      "actor_p_trajgoal": 1.0,
+      "agent_name": "hiql",
+      "batch_size": 1024,
+      "compute": {
+        "high_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "low_actor": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        },
+        "value": {
+          "credit": "direct",
+          "enabled": false,
+          "primitive": "mlp",
+          "topology": "feedforward"
+        }
+      },
+      "const_std": true,
+      "dataset_class": "HGCDataset",
+      "discount": 0.995,
+      "discrete": false,
+      "encoder": null,
+      "expectile": 0.7,
+      "frame_stack": null,
+      "gc_negative": true,
+      "high_alpha": 3.0,
+      "layer_norm": true,
+      "low_actor_rep_grad": false,
+      "low_alpha": 3.0,
+      "lr": 0.0003,
+      "p_aug": 0.0,
+      "rep_dim": 10,
+      "subgoal_steps": 25,
+      "tau": 0.005,
+      "value_geom_sample": true,
+      "value_hidden_dims": [
+        512,
+        512,
+        512
+      ],
+      "value_p_curgoal": 0.2,
+      "value_p_randomgoal": 0.3,
+      "value_p_trajgoal": 0.5
+    },
+    "dataset": "pointmaze-giant-navigate-v0",
+    "dataset_sha256": "1f9ccbee4632cf6c8e346c669de65d8b1e93e7cafdc24056a0d5bee5b0e24895",
+    "device": "NVIDIA GeForce RTX 5090",
+    "evaluated": [
+      100000,
+      200000,
+      300000,
+      400000,
+      500000,
+      600000,
+      700000,
+      800000,
+      900000,
+      1000000
+    ],
+    "observation_shape": [
+      2
+    ],
+    "parameter_counts": {
+      "goal_rep": 536074,
+      "high_actor": 533002,
+      "low_actor": 532994,
+      "target_value": 1071106,
+      "value": 1071106
+    },
+    "recipe_revision": "6b20cacd3d9cb2cf73ab30864f7d33d2179e3709",
+    "rlc_revision": "f30b64bf81e1738235eef4f213d3019820ee918a",
+    "seed": 4,
+    "smoke": false,
+    "source_config": "M9A-C001",
+    "source_sha256": "4adc13b310dde41a4e45b310d494aaea68fcc76008e8899f9c25e90a2448c2f9",
+    "steps": 1000000
+  }
+}

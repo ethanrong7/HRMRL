@@ -634,7 +634,10 @@ def main(argv=None):
         parser.error("--seed must be a uint32")
     if args.prefetch_batches < 0 or args.metric_check_interval < 1:
         parser.error("--prefetch-batches must be >= 0 and --metric-check-interval must be >= 1")
-    run(args)
+    from gpu_monitor import monitor
+
+    with (contextlib.nullcontext() if args.smoke else monitor(Path(args.out).resolve())):
+        run(args)
 
 
 if __name__ == "__main__":

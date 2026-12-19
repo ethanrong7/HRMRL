@@ -1,5 +1,7 @@
 # HIQL 1M validation register
 
+**Historical record.** [See the newer GPU results for training seeds 3 and 4](hiql/). The missing runs and training progress below refer to the earlier snapshot.
+
 18 December 2026 · OGBench state-based Navigate v0 · [Independent seed 3 campaign](../retrieval_study/hiql_1m/README.md). The table below records prior work before this campaign.
 
 ## What would each run establish?

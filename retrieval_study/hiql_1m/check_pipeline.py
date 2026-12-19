@@ -1,5 +1,6 @@
 """CPU-only checks against the original, serial smoke runs before switching code."""
 import json
+import os
 from pathlib import Path
 import pickle
 import sys
@@ -20,7 +21,8 @@ def checkpoint(root, step):
 def check(stage, data_dir, index):
     old_job, new_job = "serial", "prefetch"
     assert jax.default_backend() == "cpu"
-    dataset, arm, seed = (Path(__file__).parent / "sweep.tsv").read_text().splitlines()[index].split()
+    schedule = "seed4/sweep.tsv" if os.environ.get("HIQL_SEED") == "4" else "sweep.tsv"
+    dataset, arm, seed = (Path(__file__).parent / schedule).read_text().splitlines()[index].split()
     old = stage / "smoke" / old_job / dataset / arm
     new = stage / "smoke" / new_job / dataset / arm
     for step in (1, 2):

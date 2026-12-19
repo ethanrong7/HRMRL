@@ -17,3 +17,10 @@ runs/
 *.stl
 *.png
 *.key
+# Private job state, telemetry and generated GPU workspaces
+retrieval_study/hiql_1m/**/backup/
+retrieval_study/hiql_1m/**/receipts/
+retrieval_study/hiql_1m/**/logs/
+retrieval_study/hiql_1m/**/staged/
+retrieval_study/hiql_1m/**/cluster-directory.txt
+*.tgz
