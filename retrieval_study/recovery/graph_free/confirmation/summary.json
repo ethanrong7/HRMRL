@@ -1,0 +1,70 @@
+{
+  "arms": [
+    "vanilla",
+    "margin",
+    "symmetric",
+    "visit",
+    "radial",
+    "shortest"
+  ],
+  "bootstrap_seed": 1963122605,
+  "cells": 45,
+  "cells_lost": 9,
+  "cells_tied": 13,
+  "cells_won": 23,
+  "checkpoints": 45,
+  "delta_pp": 1.9555555555555555,
+  "draws": 10000,
+  "eval_seed": 1963122427,
+  "exact_delta_pp": "88/45",
+  "full_matrix": false,
+  "meets_numeric_threshold": null,
+  "missing": [],
+  "mode": "repeat",
+  "new_pct": 48.8,
+  "original_checks": 0,
+  "pairs": 2250,
+  "peak_process_mib": 2812.37109375,
+  "planned": 225,
+  "primary": "symmetric",
+  "primary_pct": 50.75555555555555,
+  "python_pins": {
+    "eval_case.py": "df9ccb574e87ba8fdd4497ae2f9ec044d0523404dfef7d7ea513a5fa960e504c",
+    "forecast.py": "9f438f3057d520c343117e8dcefd36efe1ad6d7dd7e3aa3f6a0cc4b6d62c8dca",
+    "gate.py": "b16800a6d0afcc335cea35973d222fb4c34c00a2d90e1922e294e181edcb8dfb",
+    "point/eval_point.py": "9d26305b56a51ac7124268889f60c4700f731e2ed8774cdf7d9891463e8eaa3a",
+    "point/point_recovery.py": "e202d1897fdc9b7567dfe1c055d3b77dae402e625aa61e029563b4c046c3bea0",
+    "point/r6/region.py": "f2ce27b82b8d3d7c5cd923e25b1648b4acb31e890dee9ef48c840021a62e19bc",
+    "pool.py": "9976a369205192f5cde49c1a54c5ba7e2c476b07052b2ea9e332c2a91aef64ef",
+    "prepare.py": "d52c517516e76b3dafe262f0afd2686b91d1ff8cd9d29bca179b160747ea5a33",
+    "region.py": "f2ce27b82b8d3d7c5cd923e25b1648b4acb31e890dee9ef48c840021a62e19bc",
+    "selector.py": "9941752a41572db2811a865d32be794e51e0aca513950ca656a0f0a81dc1f775",
+    "timing.py": "d9ba24d297431b4a1c68b218bf80001a703fa69754f80b1430efb13f1c28f117",
+    "validate.py": "8b54f4b4ab4ff0496be16a3adf845d31c4395d64404d0828ea9dd719a43782f7",
+    "worker.py": "13093904741604ab834a0c0ab217517211afea094ac0b6cbabef8e7301aec882"
+  },
+  "reference_mode": false,
+  "selector_sha256": "9941752a41572db2811a865d32be794e51e0aca513950ca656a0f0a81dc1f775",
+  "shards": 225,
+  "sites": [
+    {
+      "planned": 220,
+      "sha256": "05d3fe39fd86636150fddc1334168cdc96d6aa21b0d8a161aaedfbf2dac6b789"
+    },
+    {
+      "planned": 5,
+      "sha256": "75441a746a57a11d362e239225264e5c567a3d7ba2e2ecc520c73bbec0093be1"
+    }
+  ],
+  "starts": 10,
+  "status": "fresh reset confirmation",
+  "timing_sha256": "d9ba24d297431b4a1c68b218bf80001a703fa69754f80b1430efb13f1c28f117",
+  "variants": [
+    "symmetric",
+    "visit",
+    "radial",
+    "shortest"
+  ],
+  "worker_seconds_sum": 12505.90851874015,
+  "worker_sha256": "13093904741604ab834a0c0ab217517211afea094ac0b6cbabef8e7301aec882"
+}

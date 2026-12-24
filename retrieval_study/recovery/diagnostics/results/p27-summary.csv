@@ -1,0 +1,6 @@
+dataset,task,n,vanilla,direct,goal,early,late,one,skip,pulseback,middle,offered,supported,first_command_differs,early_minus_goal,direct_minus_late,interaction,interaction_pp,interaction_lo_pp,interaction_hi_pp,best_cross,best_control,lead,gap_pp,lo_pp,hi_pp,passed
+antmaze-large-stitch-v0,all,50,41,37,38,39,38,40,39,38,38,46,45,45,1,-1,2,4.0,-2.0,10.0,early,vanilla,-2,-4.0,-10.0,2.0,False
+cube-single-play-v0,all,50,13,35,13,25,48,9,40,48,37,50,50,50,12,-13,25,50.0,36.0,64.0,late,skip,8,16.0,4.0,28.0,True
+humanoidmaze-large-stitch-v0,all,50,20,13,16,19,13,19,11,16,19,50,50,50,3,0,3,6.0,-14.0,26.0,early,vanilla,-1,-2.0,-20.0,10.0,False
+pointmaze-giant-navigate-v0,all,50,17,41,39,37,40,39,42,40,41,41,39,39,-2,1,-3,-6.0,-14.0,2.0,late,skip,-2,-4.0,-10.0,0.0,False
+scene-play-v0,all,50,19,12,17,14,12,12,10,12,15,30,30,30,-3,0,-3,-6.0,-20.0,8.0,early,vanilla,-5,-10.0,-22.0,2.0,False

@@ -1,0 +1,101 @@
+{
+  "full_matrix": true,
+  "arms": [
+    "vanilla",
+    "margin",
+    "symmetric",
+    "no_origin",
+    "nearest",
+    "cap_stall",
+    "periodic",
+    "random_time",
+    "skip50",
+    "recheck",
+    "ttgs"
+  ],
+  "n_cells": 45,
+  "fits": 68,
+  "checkpoints": 204,
+  "shards": 1020,
+  "starts_per_arm": 27150,
+  "missing": [],
+  "manifests": {
+    "af3f104b2fb9241be944fb0880da640b147a8d9d06c863e21e6bb92127aba6ac": 1005,
+    "2615db028f4630a29f39c56cd79dad345b8c60d9a8bdeac8ec54dbcfc761ae26": 15
+  },
+  "worker_hours": 48.21483289953473,
+  "peak_process_mib": 2814.8203125,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 1963122605,
+  "cell_comparisons": [
+    {
+      "arm": "symmetric",
+      "comparator": "no_origin",
+      "wins": 20,
+      "ties": 8,
+      "losses": 17
+    },
+    {
+      "arm": "cap_stall",
+      "comparator": "periodic",
+      "wins": 22,
+      "ties": 0,
+      "losses": 23
+    },
+    {
+      "arm": "cap_stall",
+      "comparator": "random_time",
+      "wins": 24,
+      "ties": 1,
+      "losses": 20
+    },
+    {
+      "arm": "symmetric",
+      "comparator": "nearest",
+      "wins": 43,
+      "ties": 0,
+      "losses": 2
+    },
+    {
+      "arm": "symmetric",
+      "comparator": "ttgs",
+      "wins": 17,
+      "ties": 2,
+      "losses": 26
+    },
+    {
+      "arm": "cap_stall",
+      "comparator": "symmetric",
+      "wins": 2,
+      "ties": 38,
+      "losses": 5
+    },
+    {
+      "arm": "skip50",
+      "comparator": "symmetric",
+      "wins": 10,
+      "ties": 12,
+      "losses": 23
+    },
+    {
+      "arm": "recheck",
+      "comparator": "symmetric",
+      "wins": 9,
+      "ties": 2,
+      "losses": 34
+    }
+  ],
+  "exact_pct": {
+    "vanilla": "4784/135",
+    "margin": "391159/8100",
+    "symmetric": "40891/810",
+    "no_origin": "203371/4050",
+    "nearest": "305509/8100",
+    "cap_stall": "102163/2025",
+    "periodic": "41311/810",
+    "random_time": "16399/324",
+    "skip50": "67733/1350",
+    "recheck": "90461/2025",
+    "ttgs": "98402/2025"
+  }
+}

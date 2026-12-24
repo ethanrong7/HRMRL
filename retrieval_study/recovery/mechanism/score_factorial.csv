@@ -1,0 +1,7 @@
+dataset,menus,hit_origin_discount,hit_origin_static,hit_goal_discount,hit_goal_static,return_origin_discount,return_origin_static,return_goal_discount,return_goal_static,immediate_origin_discount,immediate_origin_static,immediate_goal_discount,immediate_goal_static,later_origin_discount,later_origin_static,later_goal_discount,later_goal_static,changed_discount,changed_static,same_all,interaction_nonzero,interaction_hits,interaction_pp
+pointmaze-giant-navigate-v0,500,288,288,285,284,8,7,8,13,13,13,13,13,275,275,272,271,21,108,388,39,-1,-0.2
+pointmaze-giant-stitch-v0,499,425,420,430,420,0,0,0,0,217,217,218,218,208,203,212,202,15,35,445,9,-5,-1.002004
+pointmaze-large-stitch-v0,500,410,397,412,404,0,0,0,0,193,194,192,192,217,203,220,212,17,94,394,17,5,1.0
+antmaze-giant-navigate-v0,493,139,139,139,149,5,4,6,10,11,11,9,10,128,128,130,139,27,80,403,20,10,2.028398
+antmaze-large-stitch-v0,495,277,268,275,274,0,0,0,0,16,16,16,16,261,252,259,258,24,100,388,32,8,1.616162
+overall,2487,1539,1512,1541,1531,13,11,14,23,450,451,448,449,1089,1061,1093,1082,104,417,2018,117,17,0.683554

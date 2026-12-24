@@ -1,5 +1,11 @@
 # HRMRL
 
+**[Offline recovery for frozen policies](retrieval_study/recovery/)** · [45 task and policy comparisons](retrieval_study/recovery/graph_free/ablation5/analysis/results/MATRIX.md) · [Controller examples](retrieval_study/recovery/graph_free/USING.md) · [Paired verification](retrieval_study/recovery/graph_free/README.md)
+
+The recovery study tests whether a short detour drawn from offline experience helps HIQL, CRL and SAW. Across 15 navigation datasets, the symmetric controller reached 50.48% average success versus 35.44% unaided. The advantage over triggered TTGS-L2 was concentrated in PointMaze.
+
+## Recurrent policy experiments
+
 **Where does recurrent computation help a hierarchical policy?** This repository studies Hierarchical Reasoning Models (HRM) in offline goal-conditioned reinforcement learning. The high actor proposes waypoints. The low actor turns a waypoint and the current state into a motor action. We test the two placements separately in HIQL and CoGHP on OGBench.
 
 [**HIQL GPU results**](results/hiql/) · [**HIQL placement study**](retrieval_study/hiql_1m/) · [**CoGHP experiments**](retrieval_study/coghp_refinement/) · [**Pilot findings**](results/pilots.md) · [**Source attribution**](NOTICE.md)

@@ -1,0 +1,6 @@
+dataset,starts,vanilla,repeat,first,later,second
+pointmaze-giant-navigate-v0,50,17,42,35,40,36
+antmaze-giant-stitch-v0,50,2,2,2,2,2
+humanoidmaze-large-stitch-v0,50,20,16,10,22,20
+cube-single-play-v0,50,2,36,30,32,32
+scene-play-v0,50,26,17,27,19,22

@@ -1,0 +1,6 @@
+dataset,starts,vanilla_pct,goal_pct,effect_pct,scalar_pct,rotate_pct,direct_pct
+pointmaze-giant-navigate-v0,50,34.0,78.0,80.0,84.0,80.0,82.0
+antmaze-giant-stitch-v0,50,4.0,6.0,4.0,4.0,6.0,0.0
+humanoidmaze-large-stitch-v0,50,40.0,32.0,36.0,32.0,32.0,26.0
+cube-single-play-v0,50,4.0,4.0,68.0,72.0,64.0,72.0
+scene-play-v0,50,52.0,44.0,38.0,34.0,36.0,32.0

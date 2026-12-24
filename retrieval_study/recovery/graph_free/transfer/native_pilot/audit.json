@@ -1,0 +1,12 @@
+{
+  "episodes": 900,
+  "exact_vanilla_and_static_field": true,
+  "manifest_sha256": "4351c4e94cac4eccffbd107c7573a9d6c7765761af09b2cfaaa23ea4af148d2f",
+  "median_menu_seconds": 3.0621437195004546,
+  "median_worker_seconds": 33.60780811050063,
+  "outputs_sha256": "cfa982ab6c5c5c501748c27632cd24c00aeb0878d24b86a0f1b4de77394fcefe",
+  "paired_starts": 300,
+  "peak_worker_mib": 2937.14453125,
+  "shards": 30,
+  "total_worker_seconds": 1151.6563707759778
+}
