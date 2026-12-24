@@ -1,0 +1,14 @@
+{
+  "code": {
+    "humanoid.py": "656643255db15062d629e9708695d55d77bce7418b9b9e14399938e50fcd17e8",
+    "maze.py": "65f6aad962e3d8eafba0381137983cf9aa4c8ef7e0f9a33015ee2bfd16dafaa7"
+  },
+  "counts": {
+    "batches": 345,
+    "starts": 6900,
+    "verified_goals": 6900,
+    "verified_progress": 546505,
+    "xy_samples": 2328176
+  },
+  "run_receipts_sha256": "5ddd379abb209ea02ff89d13803f3f98469b0a9e2ef5025643a5e35a29dcba78"
+}

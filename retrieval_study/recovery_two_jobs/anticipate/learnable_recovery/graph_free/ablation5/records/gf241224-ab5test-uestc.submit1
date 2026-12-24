@@ -1,0 +1,8 @@
+normal            10 Open:Active       -    -    -    -   908     0   796   112    0        0
+No unfinished job found
+idle slots 11440
+2026-12-24T20:10:34+0800
+Filesystem       Size  Used Avail Use% Mounted on
+DZKD_SSD_public  583T  156T  428T  27% /public
+Job <300273> is submitted to queue <normal> and default application <default>
+2026-12-24T20:10:34+0800

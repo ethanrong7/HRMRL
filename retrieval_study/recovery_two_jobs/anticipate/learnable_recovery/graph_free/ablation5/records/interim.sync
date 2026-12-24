@@ -1,0 +1,2 @@
+874 snapshot.sha256
+verified 874 shards, 131 missing, raw counts {'starts': 22820, 'vanilla': 8697, 'margin': 12540, 'symmetric': 12761, 'no_origin': 12664, 'nearest': 9928, 'cap_stall': 12753, 'periodic': 12842, 'random_time': 12692, 'skip50': 12702, 'recheck': 11454, 'ttgs': 12328}

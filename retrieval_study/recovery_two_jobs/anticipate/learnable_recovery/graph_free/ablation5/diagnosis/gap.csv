@@ -1,0 +1,9 @@
+panel,algo,humanoid_pct,ant_pct,gap_pp,exposure_pp,conditional_pp,exposure_share_pct
+matrix_a,pooled,21.27,3.74,17.54,15.67,1.86,89.37
+matrix_a,hiql,19.95,3.91,16.04,15.43,0.61,96.22
+matrix_a,crl,25.25,4.09,21.15,14.75,6.4,69.75
+matrix_a,saw,22.5,2.95,19.55,16.64,2.91,85.13
+confirmation,pooled,23.62,3.42,20.2,15.83,4.37,78.38
+confirmation,hiql,17.39,3.14,14.25,11.96,2.29,83.93
+confirmation,crl,25.86,4.76,21.1,18.65,2.45,88.39
+confirmation,saw,27.88,3.01,24.87,18.02,6.85,72.44
