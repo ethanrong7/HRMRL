@@ -57,7 +57,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, nargs="+", required=True,
                         help="Directory or directories containing the five training NPZ files")
-    parser.add_argument("--graph-free", type=Path, default=Path(__file__).resolve().parents[1] / "graph_free",
+    parser.add_argument("--graph-free", type=Path, default=Path(__file__).resolve().parents[2] / "recovery_two_jobs/anticipate/learnable_recovery/graph_free",
                         help="Directory with selector.py and offline/menus.csv")
     args = parser.parse_args()
     root = args.graph_free.resolve()

@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Offline recovery · OGBench</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f5;color:#162e38;margin:0;font:15px/1.5 ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1320px;margin:auto;padding:32px clamp(14px,4vw,46px)}h1{font-size:clamp(26px,4vw,46px);letter-spacing:-.05em;line-height:1.15;margin:.35em 0 .25em}h2{font-size:20px;letter-spacing:-.025em;margin:0 0 6px}.tag{font-weight:750;text-transform:uppercase;color:#0a7167;font-size:11px;letter-spacing:1.7px}.small,small{color:#516572;font-size:13px}header{margin-bottom:25px}section{background:white;border:1px solid #d7e1df;border-radius:14px;margin:17px 0;padding:20px}select{max-width:100%;color:#153c42;background:white;padding:9px 10px;font:inherit;font-weight:550;border:1px solid #becfcf;border-radius:7px}label{display:grid;gap:4px;color:#405c61;font-size:13px}.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:18px 0 12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:16px 0}.card{padding:12px 16px;background:#eff5f4;border-radius:8px}.card b{display:block;font-size:24px;letter-spacing:-.035em}.card small{display:block}.pos{color:#056b61}.neg{color:#ac4024}.scroller{overflow:auto;max-height:65vh;margin-top:12px}table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;text-align:right;font-size:13px}th,td{border-bottom:1px solid #dce5e5;padding:9px 10px}th{color:#425763;font-weight:600;position:sticky;top:0;background:#eef2f3;z-index:2}td:first-child,th:first-child{text-align:left;position:sticky;left:0}td:first-child{background:white;font-weight:550}th:first-child{z-index:3}tr:hover td:first-child{background:#eef5f5}button{cursor:pointer;font:inherit;text-align:left;background:none;color:#125455;border:none;padding:0;text-decoration:underline;text-decoration-color:#bdd0ce;text-underline-offset:3px}.foot{max-width:105ch}.key{display:flex;gap:14px;flex-wrap:wrap}strong{font-weight:700}#note{max-width:95ch;margin:.6em 0}#focus{min-width:min(100%,220px)}@media(max-width:640px){section{padding:12px}.cards{grid-template-columns:1fr 1fr;gap:7px}.card{padding:9px}.card b{font-size:19px}td,th{padding:8px}.filters{gap:9px}.scroller{max-height:57vh}label{max-width:100%}td:first-child{max-width:170px;white-space:normal}}
+.flow{position:relative;width:100%;min-width:116px;text-align:right;font-variant-numeric:tabular-nums}.flow i{position:absolute;left:0;top:2px;bottom:2px;border-radius:0 3px 3px 0;opacity:.33}.flow span{position:relative;font-weight:590;color:#132a31}#breakdown td{padding:6px 10px}#breakdown td:first-child{min-width:108px}#breakdown td:first-child strong{color:#075d57}#breakdown td:first-child strong::before{content:'● ';color:#15847c;font-size:10px}
+</style>
+<main>
+<header><div class="tag">OGBench &nbsp; / &nbsp; frozen policies &nbsp; / &nbsp; CPU evaluation</div><h1>What changes when a policy gets help?</h1><div class="small">45 task–algorithm cells &nbsp;·&nbsp; 68 training runs &nbsp;·&nbsp; 204 checkpoints &nbsp;·&nbsp; 27,150 matched starts for each of 11 controllers</div></header>
+<section><h2>Paired comparisons</h2><div class="filters"><label>Question<select id="pair"></select></label><label>Population<select id="focus"></select></label></div>
+<div id="note" class="small"></div><div id="cards" class="cards" aria-live="polite"></div>
+<div class="scroller"><table id="detail"></table></div>
+<p class="small">The difference is left minus right. Success and differences use the matrix weights. The 95% interval resamples paired reset indices with the trained actors fixed. Wins, losses, rescues, touched episodes and mean assistance in the table pool starts. A long finish means at least 50 unaided steps after release on a rescued run.</p></section>
+<section><h2 id="area"></h2><p class="small">Per 100 starts, a rescue adds one win and a loss takes one away. The first three bars use the same scale. Long finishes are the subset of rescues with at least 50 unaided final steps. The last column shows assisted steps per start. All values here use the same weights as success. Dots mark the selected pair.</p>
+<div class="scroller"><table id="breakdown"></table></div></section>
+<section><h2>Every task and controller</h2>
+<div class="filters"><label>Measure<select id="measure"><option value="macro_pct">Success (%)</option><option value="gain">Gain over vanilla (pp)</option><option value="rescues">Failures rescued</option><option value="harms">Original wins lost</option><option value="retained_pct">Original wins retained (%)</option><option value="touched_success">Original wins touched</option><option value="mean_authority">Assistance steps per start</option><option value="rescued_suffix_ge50">Long finishes</option></select></label>
+<label>Maze<select id="family"><option value="">All mazes</option><option value="pointmaze">Point</option><option value="antmaze">Ant</option><option value="humanoidmaze">Humanoid</option></select></label>
+<label>Policy<select id="policy"><option value="">All policies</option><option>HIQL</option><option>CRL</option><option>SAW</option></select></label>
+<label>Task<select id="kind"><option value="">All tasks</option><option>Navigate</option><option>Stitch</option></select></label></div>
+<div class="small" id="count"></div><div class="scroller"><table id="GRID"></table></div>
+<p class="small">Select a row to inspect its paired outcomes above. Darker shading marks larger absolute values within the row. Orange marks harms, exposure or negative gains. A dash indicates that there were no native successes to retain. Row filters apply to the table only.</p></section>
+<p class="small foot">The timing arms share a 40% assistance ceiling. Actual use depends on the policy and episode. TTGS-L2 is a triggered position-based implementation and uses complete waypoint observations. Ranking controls use temporary XY goals. All arms preserve the native deadline. Macro success averages goals, checkpoints, seeds and task–algorithm cells in that order. These are evaluations of existing controllers on historical starts.</p></main>
+<script>
+const D=__RESULTS__, el=id=>document.getElementById(id);
+const names={vanilla:'Vanilla',margin:'Full New',symmetric:'Graph-free',no_origin:'Goal only',nearest:'Nearest',ttgs:'TTGS-L2',cap_stall:'Capped stall',periodic:'Periodic',random_time:'Random time',skip50:'Skip 50',recheck:'Recheck'};
+const questions={
+'symmetric-vanilla':['How much does recovery help?','Compare the repeated graph-free controller with the original policy.'],
+'symmetric-no_origin':['1 · Does the stall location help?','Both use the same movement fit. Goal only omits the subtraction associated with the current location.'],
+'cap_stall-periodic':['2 · Stall or periodic?','Compare an observed stall with one opportunity at step 100 in each 250-step block.'],
+'cap_stall-random_time':['3 · Stall or random timing?','Random time samples one of three offsets in each 250-step block. Both arms share a 40% cap.'],
+'symmetric-nearest':['4 · Does ranking help?','Nearest takes the future endpoint of the closest eligible start. Both actors use the same trigger.'],
+'symmetric-ttgs':['5 · Local ranking or triggered TTGS?','TTGS-L2 plans again at each grant and can change the full actor goal each step.'],
+'skip50-symmetric':['Does skipping the first check help?','Skip 50 removes only the first decision at step 50.'],
+'recheck-symmetric':['Should the second window be automatic?','Recheck withholds a second command once movement or progress resumes.'],
+'cap_stall-symmetric':['What does the budget cost?','Compare a 40% assistance cap with the full repeated schedule.'],
+'symmetric-margin':['Does graph-free improve on Full New?','Full New has its own extension schedule. This comparison includes timing differences.']};
+const cell=s=>s.includes('-v0/'), fmt=(x,n=2)=>x==null?'—':x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}), sing=x=> (x>0?'+':'')+fmt(x,Math.abs(x)<.005&&Math.abs(x)>=.0005?3:2), sign=x=>x>0?'pos':x<0?'neg':'';
+function label(s){if(s=='all')return 'All 45 cells';let [k,v]=s.split('/');if(k=='algorithm')return v.toUpperCase();if(k=='family')k=v;if(k=='type')return v[0].toUpperCase()+v.slice(1);return k.replace('-v0','').replace('maze','').split('-').map(t=>t[0].toUpperCase()+t.slice(1)).join(' ')+(cell(s)?' · '+v.toUpperCase():'')}
+function head(cols){return '<thead><tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead>'}
+function row(cols){return '<tr>'+cols.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
+function select(id,k,v){el(id).add(new Option(v,k))}
+function breakdown(d,ab){
+ const arms=Object.keys(names),s=d.scores;
+ const top=Math.max(.01,...arms.flatMap(k=>[s[k].macro_rescues_pp,s[k].macro_harms_pp])),maxSteps=Math.max(1,...arms.map(k=>s[k].macro_mean_authority));
+ function bar(v,max,color,places=2){
+  return '<div class="flow"><i style="width:'+100*v/max+'%;background:'+color+'"></i><span>'+fmt(v,places)+'</span></div>';
+ }
+ el('area').textContent='Where the gains come from · '+label(el('focus').value);
+ el('breakdown').innerHTML=head(['Program','Rescues','Lost wins','Long finishes','Net gain (pp)','Assisted steps'])+'<tbody>'+arms.map(k=>{
+  const v=s[k],net=v.macro_rescues_pp-v.macro_harms_pp;
+  return row([ab.includes(k)?'<strong>'+names[k]+'</strong>':names[k],bar(v.macro_rescues_pp,top,'#13957d'),bar(v.macro_harms_pp,top,'#d46c33'),bar(v.macro_long_rescues_pp,top,'#3a81a9'),'<b class="'+sign(net)+'">'+sing(net)+'</b>',bar(v.macro_mean_authority,maxSteps,'#718693',1)]);
+ }).join('')+'</tbody>';
+}
+for(let [k,v] of Object.entries(questions))select('pair',k,v[0]);
+for(let k in D)select('focus',k,label(k));
+function show(){
+ const q=el('pair').value,d=D[el('focus').value],p=d.deltas[q],ab=q.split('-'),a=d.scores[ab[0]],b=d.scores[ab[1]];
+ el('note').textContent=questions[q][1];
+ breakdown(d,ab);
+ const cards=[['Success difference',sing(p.delta_pp)+' pp','95% interval ['+sing(p.lo95_pp)+', '+sing(p.hi95_pp)+']',sign(p.delta_pp)],['Success rates',fmt(a.macro_pct)+' / '+fmt(b.macro_pct),ab.map(t=>names[t]).join(' / ')+' (%)',''],['Paired switches',fmt(p.wins,0)+' / '+fmt(p.losses,0),'Left only / right only',''],['Paired starts',fmt(a.pairs,0),'Identical native goal and reset','']];
+ el('cards').innerHTML=cards.map(c=>'<div class="card"><small>'+c[0]+'</small><b class="'+c[3]+'">'+c[1]+'</b><small>'+c[2]+'</small></div>').join('');
+ el('detail').innerHTML=head(['Program','Success %','Rescued','Wins lost','Wins retained','Wins touched','Long finishes','Steps of help'])+'<tbody>'+[...new Set(ab.concat(['vanilla']))].map(t=>{let x=d.scores[t];return row([names[t],fmt(x.macro_pct),fmt(x.rescues,0),fmt(x.harms,0),x.retained_pct==null?'—':fmt(x.retained_pct,1)+'%',fmt(x.touched_success,0),fmt(x.rescued_suffix_ge50,0),fmt(x.mean_authority,1)])}).join('')+'</tbody>'
+}
+function grid(){
+ const m=el('measure').value,rows=Object.keys(D).filter(s=>cell(s)&&s.startsWith(el('family').value)&&s.endsWith(el('policy').value.toLowerCase())&&s.includes(el('kind').value.toLowerCase()));
+ el('count').textContent=rows.length+' of 45 cells shown';
+ el('GRID').innerHTML=head(['Task and policy',...Object.values(names)])+'<tbody>'+rows.map(s=>{
+ let d=D[s].scores,vs=Object.keys(names).map(k=>m=='gain'?d[k].macro_pct-d.vanilla.macro_pct:d[k][m]),den=Math.max(.01,...vs.map(v=>Math.abs(v)));
+ return '<tr><td><button data-s="'+s+'">'+label(s)+'</button></td>'+vs.map(v=>{let col=['harms','touched_success','mean_authority'].includes(m)||v<0?'209,98,49':'21,145,130';let num=m=='gain'?sing(v):fmt(v,['rescues','harms','touched_success','rescued_suffix_ge50'].includes(m)?0:m=='mean_authority'?1:2);return '<td style="background:rgba('+col+','+(.26*Math.abs(v)/den)+')">'+num+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>';
+}
+el('GRID').onclick=e=>{let k=e.target.dataset.s;if(k){el('focus').value=k;show();el('pair').focus();window.scrollTo(0,0)}};
+for(let s of ['family','policy','kind','measure'])el(s).onchange=grid;
+el('pair').onchange=el('focus').onchange=show; show(); grid();
+</script></html>

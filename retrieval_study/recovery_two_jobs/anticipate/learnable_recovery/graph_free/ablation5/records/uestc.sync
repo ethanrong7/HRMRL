@@ -1,0 +1,8 @@
+36 snapshot.sha256
+verified 36 shards, 969 missing, raw counts {'starts': 720, 'vanilla': 375, 'margin': 387, 'symmetric': 394, 'no_origin': 381, 'nearest': 288, 'cap_stall': 395, 'periodic': 413, 'random_time': 408, 'skip50': 388, 'recheck': 374, 'ttgs': 403}
+     245 snapshot.sha256
+verified 245 shards, 760 missing, raw counts {'starts': 4990, 'vanilla': 1677, 'margin': 1982, 'symmetric': 2184, 'no_origin': 2175, 'nearest': 1522, 'cap_stall': 2186, 'periodic': 2369, 'random_time': 2378, 'skip50': 2160, 'recheck': 2054, 'ttgs': 2278}
+     644 snapshot.sha256
+verified 644 shards, 361 missing, raw counts {'starts': 16000, 'vanilla': 6074, 'margin': 8346, 'symmetric': 8507, 'no_origin': 8509, 'nearest': 6688, 'cap_stall': 8501, 'periodic': 8670, 'random_time': 8598, 'skip50': 8459, 'recheck': 7663, 'ttgs': 8768}
+    1005 snapshot.sha256
+verified 1005 shards, 0 missing, raw counts {'starts': 26850, 'vanilla': 10131, 'margin': 14861, 'symmetric': 15180, 'no_origin': 15075, 'nearest': 11626, 'cap_stall': 15170, 'periodic': 15163, 'random_time': 15038, 'skip50': 15097, 'recheck': 13347, 'ttgs': 14188}

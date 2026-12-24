@@ -1,0 +1,4 @@
+Cross-checked 1809 paired comparisons and six Humanoid diagnosis totals.
+Matched 1,020 published digests. Reconstructed all 495 cell scores, 11 overall scores and costs.
+Verified timing and first-window breakdowns. All 68 training runs have 3 checkpoints × 5 tasks.
+540 population and comparison combinations passed. Verified eight measures and 45 row links.

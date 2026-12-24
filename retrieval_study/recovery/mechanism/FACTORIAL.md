@@ -19,7 +19,7 @@ diff -u score_factorial.csv reproduced.csv
 
 The input filenames are the five dataset names in [score_factorial.csv](score_factorial.csv) followed by `.npz`. The archives are external inputs. To use separate directories, pass them in search order after `--data-dir`. The first matching filename must have the expected digest. No simulator, policy checkpoints, validation splits or downloads are required.
 
-[offline_data.py](offline_data.py) pins the SHA-256 digests of the five archives, episode permutations, [selector](../graph_free/selector.py) and [menus](../graph_free/offline/menus.csv). [score_factorial.py](score_factorial.py) verifies the original symmetric and static decisions on every nonempty menu. It also checks query identities, donor membership and all 38,338 recorded candidate appearances against the two first-hit labels recomputed from observations.
+[offline_data.py](offline_data.py) pins the SHA-256 digests of the five archives, episode permutations, [selector](../../recovery_two_jobs/anticipate/learnable_recovery/graph_free/selector.py) and [menus](../../recovery_two_jobs/anticipate/learnable_recovery/graph_free/offline/menus.csv). [score_factorial.py](score_factorial.py) verifies the original symmetric and static decisions on every nonempty menu. It also checks query identities, donor membership and all 38,338 recorded candidate appearances against the two first-hit labels recomputed from observations.
 
 ## Design
 

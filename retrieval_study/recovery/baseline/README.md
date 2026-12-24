@@ -1,6 +1,6 @@
 # Graph-based comparison
 
-The original New Recovery controller is called `margin` in the archived evaluation. It builds a graph from within-episode position changes. It can extend a recovery when there is enough evidence of route progress. The [symmetric controller](../graph_free/) shares the local retrieval idea but uses a different ranking and extension schedule. Their contrast measures the combined change.
+The original New Recovery controller is called `margin` in the archived evaluation. It builds a graph from within-episode position changes. It can extend a recovery when there is enough evidence of route progress. The [symmetric controller](../../recovery_two_jobs/anticipate/learnable_recovery/graph_free/) shares the local retrieval idea but uses a different ranking and extension schedule. Their contrast measures the combined change.
 
 Run from this directory using Python 3.12, NumPy and SciPy. The training archive must use the original OGBench coordinates, observations and binary terminal flags. Supply a fresh list of seeds for each synchronous batch.
 

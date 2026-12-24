@@ -1,0 +1,2 @@
+2 snapshot.sha256
+verified 2 shards, 0 missing, raw counts {'starts': 4, 'vanilla': 1, 'margin': 4, 'symmetric': 4, 'no_origin': 4, 'nearest': 3, 'cap_stall': 4, 'periodic': 3, 'random_time': 4, 'skip50': 4, 'recheck': 1, 'ttgs': 4}

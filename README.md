@@ -1,6 +1,6 @@
 # HRMRL
 
-**[Offline recovery for frozen policies](retrieval_study/recovery/)** · [45 task and policy comparisons](retrieval_study/recovery/graph_free/ablation5/analysis/results/MATRIX.md) · [Controller examples](retrieval_study/recovery/graph_free/USING.md) · [Paired verification](retrieval_study/recovery/graph_free/README.md)
+**[Offline recovery for frozen policies](retrieval_study/recovery/)** · [45 task and policy comparisons](retrieval_study/recovery_two_jobs/anticipate/learnable_recovery/graph_free/ablation5/analysis/results/MATRIX.md) · [Controller examples](retrieval_study/recovery_two_jobs/anticipate/learnable_recovery/graph_free/USING.md) · [Paired verification](retrieval_study/recovery_two_jobs/anticipate/learnable_recovery/graph_free/README.md)
 
 The recovery study tests whether a short detour drawn from offline experience helps HIQL, CRL and SAW. Across 15 navigation datasets, the symmetric controller reached 50.48% average success versus 35.44% unaided. The advantage over triggered TTGS-L2 was concentrated in PointMaze.
 

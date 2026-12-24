@@ -13,7 +13,7 @@ from gate import Gate
 
 class Margin(unittest.TestCase):
     def test_xy_interfaces(self):
-        cases = Path(__file__).resolve().parents[1] / "graph_free/ablation5/analysis/results/by_seed.csv"
+        cases = Path(__file__).resolve().parents[2] / "recovery_two_jobs/anticipate/learnable_recovery/graph_free/ablation5/analysis/results/by_seed.csv"
         with cases.open() as f:
             datasets = sorted({r["dataset"] for r in csv.DictReader(f)})
         self.assertEqual(len(datasets), 15)

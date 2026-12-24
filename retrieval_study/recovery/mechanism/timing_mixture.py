@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 
-DEFAULT = Path(__file__).resolve().parents[1] / "graph_free/ablation5/analysis/results"
+DEFAULT = Path(__file__).resolve().parents[2] / "recovery_two_jobs/anticipate/learnable_recovery/graph_free/ablation5/analysis/results"
 NATIVE, STALL = "vanilla", "cap_stall"
 CONTROLS = ("periodic", "random_time")
 ARMS = (NATIVE, STALL, *CONTROLS)
